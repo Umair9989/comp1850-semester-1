@@ -27,6 +27,6 @@ def ask_int(prompt):
     """
     while True:
         text = input(prompt).strip()
-        if text.isdigit():
+        if text.isdecimal():
             return int(text)
         print("Please type a whole number.")

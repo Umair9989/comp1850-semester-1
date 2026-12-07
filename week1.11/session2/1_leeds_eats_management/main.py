@@ -36,7 +36,7 @@ def choose(options, title, back_label):
         choice = input("Choose an option: ").strip()
         if choice == "0":
             return None
-        if choice.isdigit() and 1 <= int(choice) <= len(options):
+        if choice.isdecimal() and 1 <= int(choice) <= len(options):
             return options[int(choice) - 1]
         print("Please type one of the numbers above.")
 

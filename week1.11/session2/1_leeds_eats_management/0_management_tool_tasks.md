@@ -1,29 +1,30 @@
 # The Leeds Eats management tool
 
-Leeds Eats wants one program that four departments can use instead of emailing you questions. The menus work already. Your job is to make each option do what it says, then make the tool your own.
+Leeds Eats uses this program to answer questions from four departments. The menus and department options are implemented; use the guide to explore how they work, then make the tool your own.
 
-There's no single finish line. Do as much as you can, in any order, and keep going after the session if you want to.
+The program changes `leeds_eats.db` when you add, update or delete records. Make a backup before trying those options.
 
 ---
 
 ## Getting started
 
-1. Run:
+1. Open a terminal in this folder and run:
    ```
    python main.py
    ```
-2. Choose **Operations -> Restaurants with no orders**. It works already.
-3. Open `ops.py` and read `restaurants_with_no_orders()`. It's the model for every other option.
-4. Navigate to \example -> Run `python example.py` and read through it. It shows every pattern you'll need: fetching rows, `?` placeholders, saving changes and catching errors.
+2. Choose **Operations -> Restaurants with no orders**, then explore the other departments.
+3. Read the matching function in `ops.py`, `hr.py`, `customers.py` or `marketing.py` to see how each option works.
+4. Open `queries.sql` in SQLite to try the reporting queries directly.
+5. To review the Python/SQLite patterns, open the `example` folder and run `python example.py` there.
 
-Note that example.py changes the db so it's in its own folder to avoid causing problems in here!
+The example has its own database so its demonstration changes do not affect this folder's database.
 
 ## How to work
 
-- **Pick a department.** In a pair, you can each take one, or work through one together.
-- **The docstring is your spec.** Each unfinished function starts with a description of what it should ask for, what it should show, and what to do when something goes wrong.
-- **Write the SQL first.** Get the query working in `sqlite3 leeds_eats.db`, then copy it into Python.
-- **Test the awkward cases.** Try an ID that doesn't exist, an empty answer and a typo. The program should tell the user what went wrong, not crash.
+- **Pick a department.** In a pair, you can each explore one, or work through one together.
+- **The docstring is the spec.** It describes what each option asks, shows and does when something goes wrong.
+- **Write the SQL first.** Try a query in `sqlite3 leeds_eats.db`, then compare it with the Python function. Use `?` placeholders for values supplied by the program.
+- **Test the awkward cases.** Try an ID that doesn't exist, an empty answer and a typo. The program should explain what went wrong without changing data unexpectedly.
 
 ---
 
@@ -33,7 +34,7 @@ Note that example.py changes the db so it's in its own folder to avoid causing p
 
 Keeping orders moving between restaurants, drivers and customers.
 
-| Option | What you'll need |
+| Option | Patterns used |
 |---|---|
 | Restaurants with no orders | Finished: the example! |
 | Busiest restaurants | JOIN, GROUP BY, ORDER BY, LIMIT |
@@ -46,7 +47,7 @@ Keeping orders moving between restaurants, drivers and customers.
 
 Looking after the drivers.
 
-| Option | What you'll need |
+| Option | Patterns used |
 |---|---|
 | List all drivers | SELECT, ORDER BY |
 | Driver workload | LEFT JOIN, the right COUNT |
@@ -57,7 +58,7 @@ Looking after the drivers.
 
 Answering customer queries and following up on reviews.
 
-| Option | What you'll need |
+| Option | Patterns used |
 |---|---|
 | Find a customer by email | `?` with text, `fetchone()` |
 | Customer order history | JOIN, `?`, ORDER BY |
@@ -69,7 +70,7 @@ Answering customer queries and following up on reviews.
 
 Running Eat Points and promotions.
 
-| Option | What you'll need |
+| Option | Patterns used |
 |---|---|
 | Customers without Eat Points | LEFT JOIN or NOT IN |
 | Reward usage | LEFT JOIN, the right COUNT |
