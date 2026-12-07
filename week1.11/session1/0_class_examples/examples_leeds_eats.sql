@@ -2,6 +2,7 @@
 
 -- Outer joins and subqueries: slides 1 to 13, in slide order.
 -- Open it with: sqlite3 leeds_eats.db
+-- Then run this file with: .read examples_leeds_eats.sql
 -- The normalisation examples are in examples_driver_rota.sql.
 -- ======================================================================
 
@@ -29,7 +30,7 @@ SELECT rw.name, COUNT(rt.reward_id) AS uses
 FROM rewards rw
 JOIN reward_transactions rt
   ON rw.reward_id = rt.reward_id
-GROUP BY rw.name;
+GROUP BY rw.reward_id, rw.name;
 
 -- ----------------------------------------------------------------------
 -- Slide 4: The reward nobody used
@@ -43,7 +44,7 @@ SELECT rw.name, COUNT(*) AS uses
 FROM reward_transactions rt
 JOIN rewards rw
   ON rt.reward_id = rw.reward_id
-GROUP BY rw.name
+GROUP BY rw.reward_id, rw.name
 ORDER BY uses DESC;                       -- the gold reward is missing
 
 
@@ -144,7 +145,7 @@ SELECT rw.name,
 FROM rewards rw
 LEFT JOIN reward_transactions rt
   ON rw.reward_id = rt.reward_id
-GROUP BY rw.name;
+GROUP BY rw.reward_id, rw.name;
 
 
 -- ----------------------------------------------------------------------

@@ -1,6 +1,6 @@
 # What's Missing
 
-The Leeds Eats operations manager has sent the team more questions. This time, every answer involves rows that don't have a match. Work through the emails alone or with in a pair. You can pick the difficulty level to start with!
+The Leeds Eats operations manager has sent the team more questions. This time, every answer involves rows that don't have a match. Work through the emails alone or in pairs. You can pick the difficulty level to start with!
 
 For each email:
 

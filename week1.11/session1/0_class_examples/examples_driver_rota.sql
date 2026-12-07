@@ -1,6 +1,10 @@
 -- ======================================================================
 --
--- Run one query at a time. The anomaly queries change data, so use the copy!
+-- Run one example block at a time; do not run the whole file.
+-- Open the disposable database from this directory with:
+--   cd ../3_driver_rota && sqlite3 copy_for_breaking.db
+-- The anomaly examples change data. To reset, exit sqlite3 and run:
+--   cp ../3_driver_rota/driver_rota.db ../3_driver_rota/copy_for_breaking.db
 -- ======================================================================
 
 PRAGMA foreign_keys = ON;
@@ -75,13 +79,13 @@ CREATE TABLE zone_managers (
 );
 
 CREATE TABLE zones (
-    zone        TEXT PRIMARY KEY,
+    zone        TEXT PRIMARY KEY NOT NULL,
     manager_id  INTEGER NOT NULL,
     FOREIGN KEY (manager_id) REFERENCES zone_managers(manager_id)
 );
 
 CREATE TABLE vehicles (
-    vehicle_reg   TEXT PRIMARY KEY,
+    vehicle_reg   TEXT PRIMARY KEY NOT NULL,
     vehicle_type  TEXT NOT NULL
 );
 
